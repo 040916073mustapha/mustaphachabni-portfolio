@@ -6,17 +6,19 @@
     <title>Reda El Mustapha Chabni | End-to-End E-Commerce & AI Systems Architect</title>
     <meta name="description" content="Tech & E-Commerce Entrepreneur architecting scalable retail infrastructures, omnichannel execution, and Meta-verified autonomous AI agent systems.">
 
-    <!-- Favicons for Google Search, PC & Mobile Browsers -->
-    <link id="favicon-main" rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=4">
-    <link id="favicon-48" rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4">
-    <link id="favicon-shortcut" rel="shortcut icon" href="favicon.png?v=4">
-    <link id="favicon-apple" rel="apple-touch-icon" sizes="180x180" href="favicon.png?v=4">
+    <!-- Static Favicons for iOS Safari, Chrome Mobile, PC & Google Search -->
+    <link rel="icon" href="/favicon.png">
+    <link rel="icon" sizes="192x192" href="/favicon.png">
+    <link rel="icon" sizes="48x48" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
 
-    <!-- Automatic Black Background Removal for Wolf Logo & Favicon -->
+    <!-- Automatic Black Background Removal for Navbar Wolf Logo -->
     <script>
         (function() {
             const img = new Image();
-            img.src = 'favicon.png?v=4';
+            img.src = 'favicon.png';
             img.onload = function() {
                 const canvas = document.createElement('canvas');
                 canvas.width = img.width;
@@ -50,15 +52,8 @@
                 }
 
                 ctx.putImageData(imageData, 0, 0);
-                const transparentUrl = canvas.toDataURL('image/png');
-
-                ['favicon-main', 'favicon-48', 'favicon-shortcut', 'favicon-apple'].forEach(function(id) {
-                    const el = document.getElementById(id);
-                    if (el) el.href = transparentUrl;
-                });
-
                 const navLogo = document.getElementById('nav-wolf-logo');
-                if (navLogo) navLogo.src = transparentUrl;
+                if (navLogo) navLogo.src = canvas.toDataURL('image/png');
             };
         })();
     </script>
@@ -131,7 +126,7 @@
     <header class="fixed top-0 left-0 right-0 z-50 px-4 py-3">
         <nav class="max-w-5xl mx-auto glass border border-zinc-800/80 rounded-2xl px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2 shadow-2xl">
             <a href="#" class="text-xs sm:text-base font-bold tracking-tight text-white flex items-center gap-2.5 min-w-0">
-                <img id="nav-wolf-logo" src="favicon.png?v=4" alt="Reda El Mustapha Chabni" class="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0">
+                <img id="nav-wolf-logo" src="favicon.png" alt="Reda El Mustapha Chabni" class="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0">
                 <span class="truncate">Reda El Mustapha<span class="text-zinc-400">.Chabni</span></span>
             </a>
             
