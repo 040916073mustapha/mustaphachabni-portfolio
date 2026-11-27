@@ -6,13 +6,62 @@
     <title>Reda El Mustapha Chabni | End-to-End E-Commerce & AI Systems Architect</title>
     <meta name="description" content="Tech & E-Commerce Entrepreneur architecting scalable retail infrastructures, omnichannel execution, and Meta-verified autonomous AI agent systems.">
 
-    <!-- Zoomed-In High-Contrast Favicons for Google Search, PC & Mobile Browsers -->
-    <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=3">
-    <link rel="icon" type="image/png" sizes="144x144" href="favicon.png?v=3">
-    <link rel="icon" type="image/png" sizes="96x96" href="favicon.png?v=3">
-    <link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=3">
-    <link rel="shortcut icon" href="favicon.png?v=3">
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png?v=3">
+    <!-- Favicons for Google Search, PC & Mobile Browsers -->
+    <link id="favicon-main" rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=4">
+    <link id="favicon-48" rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=4">
+    <link id="favicon-shortcut" rel="shortcut icon" href="favicon.png?v=4">
+    <link id="favicon-apple" rel="apple-touch-icon" sizes="180x180" href="favicon.png?v=4">
+
+    <!-- Automatic Black Background Removal for Wolf Logo & Favicon -->
+    <script>
+        (function() {
+            const img = new Image();
+            img.src = 'favicon.png?v=4';
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const data = imageData.data;
+
+                for (let i = 0; i < data.length; i += 4) {
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+                    const lum = Math.max(r, g, b);
+
+                    if (lum <= 24) {
+                        data[i + 3] = 0;
+                    } else if (lum >= 120) {
+                        data[i] = 244;
+                        data[i + 1] = 244;
+                        data[i + 2] = 245;
+                        data[i + 3] = 255;
+                    } else {
+                        const alpha = Math.round(((lum - 24) / (120 - 24)) * 255);
+                        data[i] = 244;
+                        data[i + 1] = 244;
+                        data[i + 2] = 245;
+                        data[i + 3] = alpha;
+                    }
+                }
+
+                ctx.putImageData(imageData, 0, 0);
+                const transparentUrl = canvas.toDataURL('image/png');
+
+                ['favicon-main', 'favicon-48', 'favicon-shortcut', 'favicon-apple'].forEach(function(id) {
+                    const el = document.getElementById(id);
+                    if (el) el.href = transparentUrl;
+                });
+
+                const navLogo = document.getElementById('nav-wolf-logo');
+                if (navLogo) navLogo.src = transparentUrl;
+            };
+        })();
+    </script>
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:title" content="Reda El Mustapha Chabni | End-to-End E-Commerce & AI Systems Architect">
@@ -82,7 +131,7 @@
     <header class="fixed top-0 left-0 right-0 z-50 px-4 py-3">
         <nav class="max-w-5xl mx-auto glass border border-zinc-800/80 rounded-2xl px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2 shadow-2xl">
             <a href="#" class="text-xs sm:text-base font-bold tracking-tight text-white flex items-center gap-2.5 min-w-0">
-                <img src="wolf-icon.png?v=2" alt="Reda El Mustapha Chabni" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-zinc-500/80 shadow-md shrink-0 bg-zinc-950">
+                <img id="nav-wolf-logo" src="favicon.png?v=4" alt="Reda El Mustapha Chabni" class="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0">
                 <span class="truncate">Reda El Mustapha<span class="text-zinc-400">.Chabni</span></span>
             </a>
             
