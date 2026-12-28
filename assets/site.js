@@ -68,7 +68,6 @@
     portrait.style.transform = `translate(${(cx - w0.x) * dive}px,${(cy - w0.y) * dive}px) scale(${s})`;
     portrait.style.opacity = 1 - seg(u, .85, 1.25);
     hello.style.opacity = 1 - seg(u, .05, .42);
-    opening.style.setProperty('--lit', 1 - seg(u, .3, 1));   // the studio light goes out as we dive
     opening.style.visibility = u > 1.4 ? 'hidden' : 'visible';
 
     // 2. The day fills, then empties
