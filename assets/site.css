@@ -60,11 +60,10 @@ p{text-wrap:pretty}
 .film{position:relative}
 .stage{position:relative;display:flex;flex-direction:column}
 .dial,.read,.mark{display:none}
-.opening{position:relative;overflow:clip;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px var(--pad) clamp(32px,7svh,80px)}
-/* the photo's own backdrop is transparent, so the page's black is the only background */
-.portrait{position:absolute;inset-inline-end:3vw;top:5svh;height:108svh;aspect-ratio:800/1071}
+.opening{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px var(--pad) clamp(32px,7svh,80px)}
+.portrait{position:absolute;inset-inline-end:3vw;bottom:0;height:min(100svh,100%);aspect-ratio:800/1071}
 .portrait img{width:100%;height:100%;object-fit:cover;
-  -webkit-mask-image:linear-gradient(#000 58%,transparent 87%);mask-image:linear-gradient(#000 58%,transparent 87%)}
+  -webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
 .hello{position:relative;max-width:min(60vw,1000px)}
 .hello h1{font-size:clamp(46px,8.3vw,148px);line-height:.94;letter-spacing:-.045em;font-weight:520}
 :lang(ar) .hello h1{font-size:clamp(46px,7.6vw,132px);line-height:1.18;letter-spacing:0;font-weight:460}
@@ -167,7 +166,6 @@ footer span{margin-inline-end:auto}
   :root,[dir=rtl]{--cx:50%;--cy:33svh;--dial:min(88vw,46svh)}
   .bar nav{display:none}.menu-btn{display:inline-flex}
   .portrait{inset-inline-end:auto;left:50%;top:0;bottom:auto;height:auto;width:max(100vw,58svh);margin-left:calc(max(100vw,58svh)/-2)}
-  .portrait img{-webkit-mask-image:linear-gradient(#000 62%,transparent 97%);mask-image:linear-gradient(#000 62%,transparent 97%)}
   .opening{padding-bottom:max(28px,4svh)}
   .hello{max-width:none}
   .hello h1{font-size:clamp(44px,14vw,120px)}
