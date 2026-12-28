@@ -36,9 +36,9 @@
   const hand = add(dial, 'line', { x1: 0, y1: -(INNER - 26), x2: 0, y2: -500, class: 'hand' });
 
   /* ---- the film ---- */
-  const film = $('.film'), stage = $('.stage'), opening = $('.opening'), portrait = $('.portrait'), hello = $('.hello'), maison = $('.maison'), wm = $('.maison .wordmark'), halves = $$('.half span');
+  const film = $('.film'), stage = $('.stage'), opening = $('.opening'), portrait = $('.portrait'), hello = $('.hello'), maison = $('.maison'), logo = $('.mlogo'), word = $('.mlogo .word');
   const beats = $$('.beat').map(el => ({ el, a: +el.dataset.in, b: +el.dataset.out, o: -1 }));
-  let vh = 1, W = 1, H = 1, cx = 0, cy = 0, R = 1, w0 = null, shown = 0, want = 0, raf = 0, waiting = null;
+  let vh = 1, W = 1, H = 1, cx = 0, cy = 0, R = 1, w0 = null, rc = null, shown = 0, want = 0, raf = 0, waiting = null;
 
   function measure() {
     if (!play) return;
@@ -47,6 +47,9 @@
     cx = parseFloat(cs.left); cy = parseFloat(cs.top); R = parseFloat(cs.width) / 2;
     const pl = portrait.offsetLeft, ptp = portrait.offsetTop, pw = portrait.offsetWidth, ph = portrait.offsetHeight;
     w0 = { x: pl + pw * .272, y: ptp + ph * .669, r: pw * .047 };   // the watch, in the portrait
+    // the letters RC inside the logo: centre and width on screen, from the drawing's own coordinates
+    const lw = parseFloat(getComputedStyle(logo).width), lh = lw * 294 / 1696;
+    rc = { x: (W - lw) / 2 + lw * 1431 / 1696, y: (H - lh) / 2 + lh * 147 / 294, w: lw * 521 / 1696 };
   }
   function label(cls, b, s) {
     const key = cls + b + s; if (label.k === key) return; label.k = key;
@@ -79,7 +82,12 @@
     const o1 = ease(seg(u, 9.75, 10.15)), o2 = seg(u, 10.15, 11), rad = inner * o1 + (far - inner) * o2 * o2;
     maison.style.visibility = rad > 0 ? 'visible' : 'hidden';
     maison.style.clipPath = rad >= far ? 'none' : `circle(${rad}px at ${cx}px ${cy}px)`;
-    wm.style.opacity = seg(u, 10.75, 11.05); halves.forEach(e => { e.style.opacity = seg(u, 10.9, 11.15); });
+    // "Maison" leaves, the two letters stay and take the place of the dial
+    logo.style.opacity = seg(u, 10.6, 10.95);
+    word.style.opacity = 1 - seg(u, 11.55, 11.9);
+    const go = ease(seg(u, 11.7, 12.65)), k = 1 + (R * 2 / rc.w - 1) * go;
+    logo.style.transformOrigin = '84.4% 50%';
+    logo.style.transform = `translate(${(cx - rc.x) * go}px,${(cy - rc.y) * go}px) scale(${k})`;
     const grow = Math.max(1, rad / inner);
     dial.style.transform = `scale(${Math.min(1, w0.r * s / R) * grow})`;
     dial.style.opacity = seg(u, .85, 1.2) * (1 - seg(grow, 1.25, 2.4));
@@ -112,7 +120,6 @@
     addEventListener('resize', () => { measure(); draw(true); });
     // Keyboard: a link inside a chapter brings its chapter on screen
     beats.forEach(b => b.el.addEventListener('focusin', () => { if (b.o < .5) scrollTo(0, film.offsetTop + (b.a + .5) * vh); }));
-    maison.addEventListener('focusin', () => { if (shown < 11) scrollTo(0, film.offsetTop + 11.25 * vh); });
     hello.addEventListener('focusin', () => { if (shown > .4) scrollTo(0, 0); });
   }
 
