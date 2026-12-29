@@ -110,7 +110,7 @@ if (play) {
 // the bar steps aside while reading down
 let lastY = scrollY;
 addEventListener('scroll', () => {
-  const y = scrollY, past = y > film.offsetTop + film.offsetHeight - innerHeight + 4;
+  const y = scrollY, past = play ? y > film.offsetTop + film.offsetHeight - innerHeight + 4 : y > 40;
   bar.classList.toggle('solid', past); if (past) bar.classList.remove('ink');
   if (Math.abs(y - lastY) > 6) { bar.classList.toggle('away', past && y > lastY); lastY = y; }
 }, { passive: true });

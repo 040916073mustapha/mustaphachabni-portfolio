@@ -32,7 +32,7 @@ body:lang(ar){line-height:1.85}
 
 /* top bar: clear over the film, solid after it, and it steps aside while reading down */
 .bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:clamp(16px,2.4vw,40px);padding:12px var(--pad);font-size:15px;transition:transform .35s cubic-bezier(.2,.7,.2,1),color .25s,background-color .25s}
-.bar.solid,html:not(.play) .bar{background:#000}
+.bar.solid{background:#000}
 .bar.ink{color:var(--ink)}.bar.ink .me img{filter:invert(1)}
 .bar.away:not(:focus-within){transform:translateY(-100%)}
 .bar a{text-decoration:none}
